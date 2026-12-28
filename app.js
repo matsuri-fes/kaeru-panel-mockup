@@ -460,7 +460,7 @@
     // Clear existing panel meshes (keep guideGroup)
     for (let i = panelGroup.children.length - 1; i >= 0; i--) {
       const ch = panelGroup.children[i];
-      if (ch !== guideGroup) panelGroup.remove(ch);
+      if (ch !== guideGroup && ch !== humansGroup) panelGroup.remove(ch);
     }
 
     const depth = state.material === 'styro' ? 0.040 : 0.009;
