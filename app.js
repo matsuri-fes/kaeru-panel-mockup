@@ -821,7 +821,7 @@
       card.type = 'button';
       card.className = 'panel-card' + (p.id === state.activeId ? ' active' : '');
       card.title = p.label;
-      card.innerHTML = `<div class="panel-thumb-wrap"><img class="panel-thumb" src="${p.thumb || p.image}" alt="" loading="lazy"><span class="panel-tag">${p.tag}</span>${p.custom ? '<span class="panel-del" title="削除">×</span>' : ''}</div><span class="panel-name">${p.label.replace(/^[^・]+・/, '')}</span>`;
+      card.innerHTML = `<div class="panel-thumb-wrap"><img class="panel-thumb" src="${p.thumb || p.image}" alt=""><span class="panel-tag">${p.tag}</span>${p.custom ? '<span class="panel-del" title="削除">×</span>' : ''}</div><span class="panel-name">${p.label.replace(/^[^・]+・/, '')}</span>`;
       if (p.custom) {
         card.querySelector('.panel-del').addEventListener('click', (e) => {
           e.stopPropagation();
