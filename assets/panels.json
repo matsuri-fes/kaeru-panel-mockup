@@ -1,0 +1,194 @@
+[
+  {
+    "id": "pair_d",
+    "label": "2人D・大仙ピクニック",
+    "tag": "2人",
+    "image": "assets/panels/pair_d.webp",
+    "thumb": "assets/panels/pair_d_thumb.webp",
+    "holes": [
+      {
+        "cx_cm": 34.9,
+        "cy_cm": 128.0,
+        "w_cm": 14.9,
+        "h_cm": 21.0
+      },
+      {
+        "cx_cm": 63.3,
+        "cy_cm": 75.0,
+        "w_cm": 14.0,
+        "h_cm": 19.3
+      }
+    ]
+  },
+  {
+    "id": "pair_c",
+    "label": "2人C・親子よさこい",
+    "tag": "2人",
+    "image": "assets/panels/pair_c.webp",
+    "thumb": "assets/panels/pair_c_thumb.webp",
+    "holes": [
+      {
+        "cx_cm": 59.8,
+        "cy_cm": 118.1,
+        "w_cm": 12.5,
+        "h_cm": 18.2
+      },
+      {
+        "cx_cm": 26.2,
+        "cy_cm": 74.9,
+        "w_cm": 12.5,
+        "h_cm": 17.7
+      }
+    ]
+  },
+  {
+    "id": "imp_a",
+    "label": "改A・よさこい衣装",
+    "tag": "1人",
+    "image": "assets/panels/imp_a.webp",
+    "thumb": "assets/panels/imp_a_thumb.webp",
+    "holes": [
+      {
+        "cx_cm": 45.4,
+        "cy_cm": 107.3,
+        "w_cm": 11.7,
+        "h_cm": 16.5
+      }
+    ]
+  },
+  {
+    "id": "imp_b",
+    "label": "改B・お祭り枠",
+    "tag": "1人",
+    "image": "assets/panels/imp_b.webp",
+    "thumb": "assets/panels/imp_b_thumb.webp",
+    "holes": [
+      {
+        "cx_cm": 32.3,
+        "cy_cm": 100.6,
+        "w_cm": 23.8,
+        "h_cm": 34.2
+      }
+    ]
+  },
+  {
+    "id": "p1_frog",
+    "label": "案1・公式かえる本人",
+    "tag": "1人",
+    "image": "assets/panels/p1_frog.webp",
+    "thumb": "assets/panels/p1_frog_thumb.webp",
+    "holes": [
+      {
+        "cx_cm": 49.0,
+        "cy_cm": 101.9,
+        "w_cm": 19.9,
+        "h_cm": 28.3
+      }
+    ]
+  },
+  {
+    "id": "p2_hood",
+    "label": "案2・かえるフード",
+    "tag": "1人",
+    "image": "assets/panels/p2_hood.webp",
+    "thumb": "assets/panels/p2_hood_thumb.webp",
+    "holes": [
+      {
+        "cx_cm": 44.9,
+        "cy_cm": 123.6,
+        "w_cm": 25.4,
+        "h_cm": 34.0
+      }
+    ]
+  },
+  {
+    "id": "p3_flag",
+    "label": "案3・大旗ヒーロー",
+    "tag": "1人",
+    "image": "assets/panels/p3_flag.webp",
+    "thumb": "assets/panels/p3_flag_thumb.webp",
+    "holes": [
+      {
+        "cx_cm": 56.4,
+        "cy_cm": 122.2,
+        "w_cm": 13.2,
+        "h_cm": 18.3
+      }
+    ]
+  },
+  {
+    "id": "p4_ukiyo",
+    "label": "案4・和風レトロ",
+    "tag": "1人",
+    "image": "assets/panels/p4_ukiyo.webp",
+    "thumb": "assets/panels/p4_ukiyo_thumb.webp",
+    "holes": [
+      {
+        "cx_cm": 44.7,
+        "cy_cm": 111.5,
+        "w_cm": 12.0,
+        "h_cm": 16.7
+      }
+    ]
+  },
+  {
+    "id": "p5_picnic",
+    "label": "案5・芝生ピクニック",
+    "tag": "1人",
+    "image": "assets/panels/p5_picnic.webp",
+    "thumb": "assets/panels/p5_picnic_thumb.webp",
+    "holes": [
+      {
+        "cx_cm": 40.7,
+        "cy_cm": 115.9,
+        "w_cm": 21.9,
+        "h_cm": 29.3
+      }
+    ]
+  },
+  {
+    "id": "p6_ennichi",
+    "label": "案6・昭和レトロ縁日",
+    "tag": "1人",
+    "image": "assets/panels/p6_ennichi.webp",
+    "thumb": "assets/panels/p6_ennichi_thumb.webp",
+    "holes": [
+      {
+        "cx_cm": 44.9,
+        "cy_cm": 91.3,
+        "w_cm": 19.9,
+        "h_cm": 23.8
+      }
+    ]
+  },
+  {
+    "id": "p7_modern",
+    "label": "案7・モダンフラット",
+    "tag": "1人",
+    "image": "assets/panels/p7_modern.webp",
+    "thumb": "assets/panels/p7_modern_thumb.webp",
+    "holes": [
+      {
+        "cx_cm": 44.8,
+        "cy_cm": 129.9,
+        "w_cm": 21.1,
+        "h_cm": 29.7
+      }
+    ]
+  },
+  {
+    "id": "p8_mouth",
+    "label": "案8・お口ひょっこり",
+    "tag": "1人",
+    "image": "assets/panels/p8_mouth.webp",
+    "thumb": "assets/panels/p8_mouth_thumb.webp",
+    "holes": [
+      {
+        "cx_cm": 45.7,
+        "cy_cm": 113.0,
+        "w_cm": 22.5,
+        "h_cm": 31.2
+      }
+    ]
+  }
+]

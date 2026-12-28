@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kaeru / 90×180 Panel Mockup</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand">kaeru <span class="brand-sep">/</span> <span class="brand-sub">90×180</span></span>
+      <span class="divider"></span>
+      <span id="holeBadge" class="spec-pill">
+        <span class="dot" id="holeDot"></span>
+        <span id="holeSummary">—</span>
+      </span>
+    </div>
+
+    <div class="topbar-center">
+      <div class="seg" role="group" aria-label="Camera presets">
+        <button class="seg-btn active" data-cam="front">正面</button>
+        <button class="seg-btn" data-cam="face">顔</button>
+        <button class="seg-btn" data-cam="back">背面</button>
+        <button class="seg-btn" data-cam="wide">全体</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btnImport" class="btn">+ Import</button>
+      <button id="btnHelp" class="btn btn-icon" title="仕様・操作" aria-label="ヘルプ">?</button>
+      <button id="btnDrawer" class="btn btn-icon mobile-only" title="パネル設定" aria-label="設定">☰</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="viewport-wrap" id="viewportWrap">
+      <canvas id="canvas3d"></canvas>
+
+      <div class="hud-bottom-left" id="poseHud"></div>
+
+      <div class="drop-overlay" id="dropOverlay">
+        <div class="drop-box">画像をドロップしてインポート (PNG / JPG / WebP)</div>
+      </div>
+    </section>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-section">
+        <div class="sb-head">
+          <span class="sb-title">パネル</span>
+          <div class="filter-tabs" id="filterTabs">
+            <button class="ftab active" data-filter="all">All</button>
+            <button class="ftab" data-filter="2人">2人</button>
+            <button class="ftab" data-filter="1人">1人</button>
+            <button class="ftab" data-filter="custom">追加</button>
+          </div>
+        </div>
+        <div class="panel-grid" id="panelGrid"></div>
+      </div>
+
+      <div class="sb-section" id="person1Section">
+        <div class="sb-head">
+          <span class="sb-title" id="p1Title">人物 1</span>
+          <div class="preset-row">
+            <button class="mini-btn" data-p1-h="170">170</button>
+            <button class="mini-btn" data-p1-h="158">158</button>
+            <button class="mini-btn" data-p1-h="110">110</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label for="p1Height">身長</label>
+          <input type="range" id="p1Height" min="85" max="185" step="1" value="165">
+          <span class="val" id="p1HeightVal">165cm</span>
+        </div>
+        <div class="ctrl-row">
+          <label>踏み台</label>
+          <div class="seg seg-sm" id="p1StoolSeg">
+            <button class="seg-btn active" data-val="0">なし</button>
+            <button class="seg-btn" data-val="20">20cm</button>
+            <button class="seg-btn" data-val="30">30cm</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-section hidden" id="person2Section">
+        <div class="sb-head">
+          <span class="sb-title">人物 2</span>
+          <div class="preset-row">
+            <button class="mini-btn" data-p2-h="158">158</button>
+            <button class="mini-btn" data-p2-h="110">110</button>
+            <button class="mini-btn" data-p2-h="95">95</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label for="p2Height">身長</label>
+          <input type="range" id="p2Height" min="85" max="185" step="1" value="110">
+          <span class="val" id="p2HeightVal">110cm</span>
+        </div>
+        <div class="ctrl-row">
+          <label>踏み台</label>
+          <div class="seg seg-sm" id="p2StoolSeg">
+            <button class="seg-btn active" data-val="0">なし</button>
+            <button class="seg-btn" data-val="20">20cm</button>
+            <button class="seg-btn" data-val="30">30cm</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-head">
+          <span class="sb-title">環境・板材</span>
+        </div>
+        <div class="ctrl-row">
+          <label>板材</label>
+          <div class="seg seg-sm" id="matSeg">
+            <button class="seg-btn active" data-val="styro">スタイロ 40mm</button>
+            <button class="seg-btn" data-val="ply">ベニヤ 9mm</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>設置</label>
+          <div class="seg seg-sm" id="tentSeg">
+            <button class="seg-btn active" data-val="1">テント前</button>
+            <button class="seg-btn" data-val="0">単体</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <label>表示</label>
+          <div class="toggle-group">
+            <button class="mini-btn active" id="btnToggleHuman">人物</button>
+            <button class="mini-btn" id="btnToggleGuide">寸法</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Import Modal -->
+  <div class="modal-backdrop hidden" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <span id="importTitle" class="modal-title">画像インポート (90×180cm)</span>
+        <button class="btn btn-icon" id="closeImport" aria-label="閉じる">×</button>
+      </div>
+      <div class="modal-body import-layout">
+        <div class="import-preview-col">
+          <div class="import-dropzone" id="importDropzone">
+            <canvas id="importPreviewCanvas" width="300" height="600"></canvas>
+            <div class="import-empty" id="importEmpty">
+              <span>クリックまたはドロップで画像を選択</span>
+              <span class="muted">PNG / JPG / WebP (縦 1:2 推奨)</span>
+            </div>
+            <input type="file" id="importFileInput" accept="image/png,image/jpeg,image/webp" hidden>
+          </div>
+        </div>
+
+        <div class="import-controls-col">
+          <div class="ctrl-block">
+            <label for="impName">パネル名</label>
+            <input type="text" id="impName" class="text-input" placeholder="例: 追加案A">
+          </div>
+
+          <div class="ctrl-row">
+            <label>穴の数</label>
+            <div class="seg seg-sm" id="impHoleCountSeg">
+              <button class="seg-btn active" data-val="1">1穴</button>
+              <button class="seg-btn" data-val="2">2穴</button>
+            </div>
+            <button class="mini-btn" id="btnAutoDetect">自動検出</button>
+          </div>
+
+          <div class="hole-editor" id="impHole1Box">
+            <div class="he-title">穴 1 (プレビューをクリックで移動)</div>
+            <div class="ctrl-row"><label>X</label><input type="range" id="h1x" min="10" max="80" step="0.5" value="45"><span class="val" id="h1xVal">45.0cm</span></div>
+            <div class="ctrl-row"><label>Y (床から)</label><input type="range" id="h1y" min="40" max="165" step="0.5" value="125"><span class="val" id="h1yVal">125.0cm</span></div>
+            <div class="ctrl-row"><label>幅 W</label><input type="range" id="h1w" min="8" max="38" step="0.5" value="16"><span class="val" id="h1wVal">16.0cm</span></div>
+            <div class="ctrl-row"><label>高さ H</label><input type="range" id="h1h" min="10" max="42" step="0.5" value="20"><span class="val" id="h1hVal">20.0cm</span></div>
+          </div>
+
+          <div class="hole-editor hidden" id="impHole2Box">
+            <div class="he-title">穴 2 (Shift+クリックで移動)</div>
+            <div class="ctrl-row"><label>X</label><input type="range" id="h2x" min="10" max="80" step="0.5" value="62"><span class="val" id="h2xVal">62.0cm</span></div>
+            <div class="ctrl-row"><label>Y (床から)</label><input type="range" id="h2y" min="40" max="165" step="0.5" value="80"><span class="val" id="h2yVal">80.0cm</span></div>
+            <div class="ctrl-row"><label>幅 W</label><input type="range" id="h2w" min="8" max="38" step="0.5" value="14"><span class="val" id="h2wVal">14.0cm</span></div>
+            <div class="ctrl-row"><label>高さ H</label><input type="range" id="h2h" min="10" max="42" step="0.5" value="18"><span class="val" id="h2hVal">18.0cm</span></div>
+          </div>
+
+          <div class="import-actions">
+            <button class="btn" id="btnPickAnother">別画像を選択</button>
+            <button class="btn btn-primary" id="btnApplyImport" disabled>追加して表示</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="helpTitle" class="modal-title">仕様・操作ガイド</span>
+        <button class="btn btn-icon" id="closeHelp" aria-label="閉じる">×</button>
+      </div>
+      <div class="modal-body help-body">
+        <div class="help-group">
+          <div class="help-label">カメラ操作</div>
+          <div class="kv-list">
+            <div><span>左ドラッグ</span><span>回転</span></div>
+            <div><span>右ドラッグ / Shift+ドラッグ</span><span>平行移動</span></div>
+            <div><span>ホイール / ピンチ</span><span>ズーム</span></div>
+          </div>
+        </div>
+        <div class="help-group">
+          <div class="help-label">実寸仕様</div>
+          <div class="kv-list">
+            <div><span>パネル</span><span>90 × 180 cm (サブロク縦)</span></div>
+            <div><span>テント</span><span>2×3間 (5.4 × 3.6 m / 軒高 2.02 m)</span></div>
+            <div><span>板材</span><span>スタイロフォーム 40mm / ベニヤ 9mm</span></div>
+          </div>
+        </div>
+        <div class="help-group">
+          <div class="help-label">顔穴 業界標準目安</div>
+          <div class="kv-list">
+            <div><span>大人 穴サイズ</span><span>W 14–18 × H 18–20 cm (眼鏡 ≥16cm)</span></div>
+            <div><span>子ども 穴サイズ</span><span>W 13 × H 16 cm 前後</span></div>
+            <div><span>床〜穴中心</span><span>大人 130–145 cm / 子ども 90–115 cm</span></div>
+          </div>
+        </div>
+        <div class="help-group">
+          <div class="help-label">カスタム画像 Import</div>
+          <p class="help-note">画面へ直接ドラッグ＆ドロップ、または「+ Import」から追加可能。白抜きの顔穴を自動検出し、必要に応じてスライダーやクリックで微調整して3Dくり抜き表示します（画像はブラウザ内のみで処理されます）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
